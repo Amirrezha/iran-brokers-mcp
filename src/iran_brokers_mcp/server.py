@@ -96,8 +96,17 @@ for t in mcp._tool_manager.list_tools():
 
 
 def main() -> None:
+    import os
+
     logging.getLogger("httpx").setLevel(logging.WARNING)  # one INFO line per request floods client logs
-    mcp.run()
+    port = int(os.environ.get("PORT", "8000"))
+    mcp.run(
+        transport="streamable-http",
+        host="0.0.0.0",
+        port=port,
+        stateless_http=True,
+        json_response=True,
+    )
 
 
 if __name__ == "__main__":
